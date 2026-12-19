@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110f11">
+  <title>Багряний такт — ритм-слешер</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <main class="cabinet">
+    <header class="masthead">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true">
+          <path fill="currentColor" d="M16 1 31 16 16 31 1 16Z"/>
+          <path fill="#160d12" d="m22 6-14 14 3 3L25 9Zm-6 10-3 3 5 5 3-3Z"/>
+        </svg>
+        <span>БАГРЯНИЙ ТАКТ</span>
+      </div>
+      <div class="utilities">
+        <button id="sound" class="utility" type="button" aria-pressed="true" aria-label="Звук">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>
+          <span id="sound-label">ЗВУК УВІМК.</span>
+        </button>
+        <button id="pause" class="utility" type="button" aria-label="Пауза" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="machine" aria-label="Ігровий автомат">
+      <div class="status">
+        <div class="stage-label"><span class="live-dot"></span><span id="stage-label">01 / ХРАМ ПОПЕЛУ</span></div>
+        <div class="stats">
+          <span><span class="stat-label">РАХУНОК</span><strong id="score">000000</strong></span>
+          <span><span class="stat-label">СЕРІЯ</span><strong id="combo">×00</strong></span>
+          <span><span class="stat-label">ЖИТТЯ</span><strong class="hearts" id="hearts" aria-label="5 з 5">♥♥♥♥♥</strong></span>
+        </div>
+      </div>
+      <div class="viewport" id="viewport" data-state="menu">
+        <canvas id="scene" width="960" height="416" aria-label="Коридор храму"></canvas>
+        <div class="cover" aria-hidden="true"></div>
+        <div class="opening" id="opening">
+          <h1>Багряний<br><em>такт</em></h1>
+          <p>Обирай удар за міткою ворога.<br>Кожен рух має свій такт.</p>
+          <button class="primary" id="start" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7Z" fill="currentColor" stroke="none"/></svg>
+            Почати бій
+          </button>
+          <small><kbd>ENTER</kbd> для старту</small>
+        </div>
+        <div class="announcement" id="announcement" aria-live="polite"></div>
+        <div class="overlay" id="overlay" hidden>
+          <div class="overlay-inner">
+            <h2 id="overlay-title" tabindex="-1"></h2>
+            <p id="overlay-details"></p>
+            <div class="overlay-actions">
+              <button class="primary" id="continue" type="button"></button>
+              <button class="utility" id="menu" type="button">До меню</button>
+            </div>
+          </div>
+        </div>
+        <div class="chapter"><span class="chapter-icon" aria-hidden="true"></span> НІЧНИЙ ШТУРМ <span class="chapter-separator"></span> 126 BPM</div>
+        <div id="progress" class="progress"></div>
+      </div>
+      <div class="controls" id="controls" aria-label="Бойові дії"></div>
+    </section>
+    <footer class="footer">
+      <span><span class="footer-mark" aria-hidden="true">⌁</span> Тисни, коли мітка ворога торкнеться риски.</span>
+      <span class="escape"><kbd>ESC</kbd> Пауза</span>
+    </footer>
+  </main>
+</body>
+</html>
